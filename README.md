@@ -7,6 +7,14 @@
 ![Курс](https://img.shields.io/badge/курс-10%2F10_занятий-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Highlights (course labs)
+
+These are homework labs from a PostgreSQL 18 performance course, run on small lab machines (mostly one GCP e2-standard-4 VM). The numbers hold for these setups and workloads only; each report lists its method and limitations.
+
+- **[Connection pooling, hw02](hw02/)** — direct connections vs PgBouncer vs Odyssey vs HAProxy with up to 500 pgbench clients. From 50 to 500 clients, direct connections lost 31% TPS and PgBouncer 15%, but PgBouncer was not faster at any point on 0.5 ms queries: a pooler limits connections, it does not add TPS. Best pool size was about 2× CPU cores.
+- **[Autovacuum tuning, hw07](hw07/)** — update+delete workload. TPS coefficient of variation: 30.7% with defaults, 51.7% with thresholds raised so autovacuum never ran, 11.0% with frequent small autovacuum runs. The tuned mode also had the highest mean TPS (599.8 vs 412.7 with defaults).
+- **[Query plans, hw09](hw09/)** — a report over 60M ticket rows. Removing a join fan-out took it from over 180 s (timeout) to 43 s, an index on the foreign key (Index Only Scan) to 12 s, and a materialized view to 0.18 ms per report, at the cost of refreshing it.
+
 Домашние задания практического курса по оптимизации и администрированию **PostgreSQL 18** (10 занятий, все работы готовы). Воспроизводимые эксперименты: тюнинг ОС и СУБД, пулинг соединений, файловые системы, бэкапы и репликация, мониторинг, WAL/checkpoint, автовакуум, проектирование схемы данных, оптимизация запросов и обслуживание СУБД. Каждая работа оформлена единообразно — **стенд, методика, замеры, графики и выводы** со ссылками на исходные логи и конфиги.
 
 Структура каждой работы: `hwNN/README.md` (отчёт) · `hwNN/images/` (графики) · `hwNN/logs/` (команды, сырые замеры, конфиги — для воспроизведения).
